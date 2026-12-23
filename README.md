@@ -1,4 +1,4 @@
-# The Geology Grove — independent v0.1
+# The Geology Grove — independent v0.1.1
 Created for Ashley May. A companion to eclectic.fyi, with its own hosting and repository.
 
 ## GitHub
@@ -14,7 +14,7 @@ Create a new Pages project connected only to geology-grove. Framework preset: No
 After confirming the independent site works, optionally attach a NEW subdomain geology.eclectic.fyi via its Custom Domains settings. Do not change the apex eclectic.fyi domain, www, existing Workers, or current routing. The source does not configure any domain automatically.
 
 ## Test locally
-From repository root: `python -m http.server 8765 --directory public`; open http://localhost:8765/. Run `node --test tests/geology.test.cjs`. No npm packages required for local preview or tests.
+From repository root: `python -m http.server 8765 --directory public`; open http://localhost:8765/. Run `node --test tests/*.cjs`. No npm packages required for local preview or tests.
 
 ## What is included
 All 21 RC18 departments, 101 resource records (75 reviewed evidence, 26 research leads including disabled MyFossil link), 55 county research-start profiles, 6 paths, 12 printable sheets, calculators, local specimen notebook, grid sketch workshop, quiz, and scoped offline caching. External links need internet. Independent v0.1 does not yet offer GPS, live GIS maps, public atlas publishing, definitive rock identification, virtual excavation, or professional licensing credentials. The directory is educational, not a verified collecting-access list.
@@ -24,3 +24,17 @@ The independent origin and storage key differ from the Eclectic module. Export n
 
 ## Verification
 Prior module data and learning material retained unchanged; local links adjusted, cache isolated, Worker configuration added. Run the included tests. Browser/Cloudflare deployment not verified in this environment. Test initial page, resources search, calculator, notebook import/export, field-kit print and offline use in the new preview before adding any custom domain.
+
+## Update from independent v0.1
+1. Export your field notebook as a precaution.
+2. Extract this ZIP and upload its contents into your existing **geology-grove** repository, replacing matching files. Preserve the folder structure; do not upload the ZIP or enclosing folder.
+3. Commit the changes. Keep Cloudflare connected to this separate repository, with build command blank and deploy command `npx wrangler deploy`.
+4. Open your Geology Grove site online and reload. If you previously enabled offline lessons, its registered worker can update automatically; click Enable offline lessons to register it if needed. Reload once more after the new worker activates. Visit pages online before relying on their updated offline copies.
+
+This package contains fewer than 100 files and can be uploaded in one batch. It retains the v0.1 local-storage keys, so existing notebook records, lesson progress and sketches remain available on the same browser and site address. Do not upload to eclectic-fyi-main or attach the main eclectic.fyi domain.
+
+### Fixes and practical limits
+- Removed the 1,000-record import cap. Imports allow JSON files up to 64 MB; the browser's local-storage quota still limits what can actually be saved. A failed import leaves existing records unchanged. Imports append records, so importing the same backup again creates duplicates.
+- Successful online requests now refresh the corresponding offline asset. Network failures and server errors can fall back to the cached copy. Cache-write failures do not block online pages. The cache version was advanced for this release; future releases should also advance it when bundled assets change.
+- All original lessons, resources, county profiles and field sheets are retained. External resource claims have not been reverified in this maintenance release.
+- Automated source, backup-import and service-worker behavior tests included. Live Cloudflare deployment and visual browser testing remain unverified.
